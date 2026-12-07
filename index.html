@@ -28,7 +28,7 @@
                 <feColorMatrix type="matrix" values="0.56667 0.43333 0.00000 0 0  0.55833 0.44167 0.00000 0 0  0.00000 0.24167 0.75833 0 0  0 0 0 1 0"/>
             </filter>
             <filter id="deuteranopia">
-                <feColorMatrix type="matrix" values="0.625 0.375 0.000 0 0  0.700 0.300 0.000 0 0  0.000 0.300 0.700 0 0  0 0 0 1 0"/>
+                <feColorMatrix type="matrix" values="0.625 0.375 0.000 0 0  0.700 0.300 0 0  0.000 0.300 0.700 0 0  0 0 0 1 0"/>
             </filter>
             <filter id="tritanopia">
                 <feColorMatrix type="matrix" values="0.95 0.05 0.00 0 0  0.00 0.43 0.57 0 0  0.00 0.47 0.53 0 0  0 0 0 1 0"/>
@@ -53,12 +53,12 @@
         <nav class="nav-wrapper" id="navWrapper">
             <ul class="nav-links">
                 <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#escola-impacto">Projeto Izidoro</a></li>
-                <li><a href="#estatisticas">Panorama Brasil</a></li>
+                <li><a href="#escola-impacto">Impacto</a></li>
                 <li><a href="#galeria">Galeria</a></li>
-                <li><a href="#localizacao">Onde Descartar</a></li>
-                <li><a href="#sorocaba">Sorocaba</a></li>
-                <li><a href="#satisfacao">Avalie-nos</a></li>
+                <li><a href="#video-projeto">Vídeo</a></li>
+                <li><a href="#descarte">O Que Descartar</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+                <li><a href="#patrocinadores">Apoiadores</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
         </nav>
@@ -88,7 +88,7 @@
             <h1>Reciclagem Eletrônica Inteligente</h1> 
             <h2>Conscientização, dados e descarte correto em Sorocaba para um futuro sustentável</h2>
             <div class="hero-btns">
-                <a href="#descarte" class="btn-hero primary"><i class="fa-solid fa-location-dot"></i> Achar Ponto de Coleta</a>
+                <a href="#localizacao" class="btn-hero primary"><i class="fa-solid fa-location-dot"></i> Achar Ponto de Coleta</a>
                 <a href="#escola-impacto" class="btn-hero secondary"><i class="fa-solid fa-chart-line"></i> Impacto da Escola</a>
             </div>
         </div>
@@ -97,19 +97,31 @@
     <!-- Conteúdo Principal -->
     <main class="container">
 
-        <!-- Sobre -->
+        <!-- Sobre + Mascote -->
         <section id="sobre" class="section-card">
             <div class="title-wrapper">
                 <h2><i class="fa-solid fa-leaf"></i> Sobre o Projeto</h2>
                 <div class="underline"></div>
             </div>
-            <p>
-                O <strong>EcoJim</strong> é uma plataforma dedicada a mapear e facilitar o descarte consciente de resíduos eletroeletrônicos (REEE). Conectamos a população a pontos de coleta credenciados, divulgamos relatórios e fornecemos dados educativos alinhados com órgãos de preservação ambiental.
-            </p>
-            <br>
-            <p class="highlight-info">
-                <i class="fa-solid fa-school"></i> <strong>Ponto de Coleta Principal:</strong> A <strong>Escola Joaquim Izidoro Marins</strong> é um ponto oficial de arrecadação de resíduos eletrônicos em Sorocaba! Traga seus equipamentos antigos ou sem uso e contribua para a sustentabilidade da nossa comunidade.
-            </p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        O <strong>EcoJim</strong> é uma plataforma dedicada a mapear e facilitar o descarte consciente de resíduos eletroeletrônicos (REEE). Conectamos a população a pontos de coleta credenciados, divulgamos relatórios e fornecemos dados educativos alinhados com órgãos de preservação ambiental.
+                    </p>
+                    <br>
+                    <p class="highlight-info">
+                        <i class="fa-solid fa-school"></i> <strong>Ponto de Coleta Principal:</strong> A <strong>Escola Joaquim Izidoro Marins</strong> é um ponto oficial de arrecadação de resíduos eletrônicos em Sorocaba! Traga seus equipamentos antigos ou sem uso e contribua para a sustentabilidade da nossa comunidade.
+                    </p>
+                </div>
+
+                <!-- Área do Mascote -->
+                <div class="mascot-box">
+                    <!-- TROCAR AQUI: Coloque o nome da imagem do seu mascote -->
+                    <img src="mascote.png" alt="Mascote do Projeto EcoJim" class="mascot-img">
+                    <span class="mascot-badge">Mascote Oficial EcoJim</span>
+                </div>
+            </div>
         </section>
 
         <!-- Impacto da Escola -->
@@ -118,13 +130,13 @@
                 <h2><i class="fa-solid fa-trophy"></i> Conquistas do Projeto na Escola Izidoro Marins</h2>
                 <div class="underline"></div>
             </div>
-            <p>Acompanhe em tempo real o resultado da mobilização de alunos, professores e comunidade na reciclagem de eletroeletrônicos:</p>
+            <p>Acompanhe a evolução anual da mobilização de alunos, professores e comunidade na reciclagem de eletroeletrônicos:</p>
 
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <i class="fa-solid fa-weight-hanging"></i>
-                    <h3 id="kpi-peso">450 kg</h3>
-                    <p>Lixo Eletrônico Arrecadado</p>
+                    <h3 id="kpi-peso">900 kg</h3>
+                    <p>Total Arrecadado (2024–2026)</p>
                 </div>
                 <div class="kpi-card">
                     <i class="fa-solid fa-users"></i>
@@ -133,15 +145,15 @@
                 </div>
                 <div class="kpi-card">
                     <i class="fa-solid fa-recycle"></i>
-                    <h3 id="kpi-meta">85%</h3>
-                    <p>da Meta Anual Atingida</p>
+                    <h3 id="kpi-meta">400 kg</h3>
+                    <p>Arrecadados em 2026</p>
                 </div>
             </div>
 
             <div class="chart-container">
                 <canvas id="escolaChart"></canvas>
             </div>
-            <p class="chart-caption">* Os dados acima são atualizados conforme as etapas de pesagem e destinação das campanhas da escola.</p>
+            <p class="chart-caption">* Dados consolidados por ano conforme as pesagens e destinações das campanhas da escola.</p>
         </section>
 
         <!-- Galeria de Fotos -->
@@ -154,52 +166,59 @@
 
             <div class="carousel-container">
                 <div class="carousel-slide">
-                    
-                    <!-- Slide 1 -->
                     <div class="slide-item active">
                         <img src="foto1.jpeg" alt="Apresentação do Projeto EcoJim">
                         <div class="slide-caption">Apresentação sobre a Coleta de REEE e Linha Verde</div>
                     </div>
-
-                    <!-- Slide 2 -->
                     <div class="slide-item">
                         <img src="foto2.jpeg" alt="Equipe do Projeto na Escola">
                         <div class="slide-caption">Equipe unida e engajada no projeto escolar</div>
                     </div>
-
-                    <!-- Slide 3 -->
                     <div class="slide-item">
                         <img src="foto3.jpeg" alt="Encontro Eco-Team e E-Cap">
                         <div class="slide-caption">Participação no programa e parcerias sustentáveis</div>
                     </div>
-
-                    <!-- Slide 4 -->
                     <div class="slide-item">
                         <img src="foto4.jpeg" alt="Visita à Unesp Sorocaba">
                         <div class="slide-caption">Visita oficial da equipe ao Campus da Unesp Sorocaba</div>
                     </div>
-
-                    <!-- Slide 5 -->
                     <div class="slide-item">
                         <img src="foto5.jpeg" alt="Reunião na Biblioteca">
                         <div class="slide-caption">Reunião e planejamento do projeto na biblioteca</div>
                     </div>
-
                 </div>
 
-                <!-- Botões de Navegação -->
                 <button class="carousel-btn prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
                 <button class="carousel-btn next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
 
-                <!-- Pontinhos Indicadores (Dots) - 6 bolinhas para 6 fotos -->
                 <div class="carousel-dots">
                     <span class="dot active" onclick="currentSlide(0)"></span>
                     <span class="dot" onclick="currentSlide(1)"></span>
                     <span class="dot" onclick="currentSlide(2)"></span>
                     <span class="dot" onclick="currentSlide(3)"></span>
                     <span class="dot" onclick="currentSlide(4)"></span>
-                    <span class="dot" onclick="currentSlide(5)"></span>
                 </div>
+            </div>
+        </section>
+
+        <!-- Seção de Vídeo do Projeto (Limpa e Separada) -->
+        <section id="video-projeto" class="section-card">
+            <div class="title-wrapper">
+                <h2><i class="fa-solid fa-circle-play"></i> O Projeto em Ação</h2>
+                <div class="underline"></div>
+            </div>
+            <p>Assista ao vídeo resumo mostrando como funciona nossa coleta e triagem na escola:</p>
+
+            <div class="video-wrapper">
+                <!-- TROCAR AQUI: Se for vídeo local (.mp4), use a tag <video> abaixo. Se for YouTube, use o <iframe> comentado -->
+                <video controls poster="foto1.jpeg" class="project-video">
+                    <source src="video-projeto.mp4" type="video/mp4">
+                    Seu navegador não suporta a exibição de vídeos.
+                </video>
+
+                <!-- Caso prefira usar YouTube, apague a tag <video> acima e descomente o bloco abaixo:
+                <iframe src="https://www.youtube.com/embed/SEU_CODIGO_AQUI" title="Vídeo EcoJim" allowfullscreen></iframe>
+                -->
             </div>
         </section>
 
@@ -287,6 +306,61 @@
             </ul>
         </section>
 
+        <!-- Seção de Localização / Ponto de Coleta (Movida para dentro do main para alinhar largura) -->
+        <section id="localizacao" class="section-card">
+            <div class="title-wrapper">
+                <h2><i class="fa-solid fa-location-dot"></i> Localização da Escola</h2>
+                <div class="underline"></div>
+            </div>
+            <p>Traga seu lixo eletrônico até o nosso ponto de coleta oficial na escola:</p>
+            
+            <div class="location-info">
+                <p><strong><i class="fa-solid fa-school"></i> E.E. Prof. Joaquim Izidoro Marins</strong></p>
+                <p>Vila Helena / Sorocaba - SP</p>
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Escola%20Estadual%20Joaquim%20Izidoro%20Marins%20Sorocaba&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="350" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Patrocinadores e Apoiadores -->
+        <section id="patrocinadores" class="section-card">
+            <div class="title-wrapper">
+                <h2><i class="fa-solid fa-handshake"></i> Patrocinadores e Apoiadores</h2>
+                <div class="underline"></div>
+            </div>
+            <p>Empresas e instituições que acreditam na educação ambiental e apoiam o EcoJim:</p>
+
+            <div class="sponsors-grid">
+                <!-- TROCAR AQUI: Substitua os src pelas logos reais e os textos pelos nomes -->
+                <div class="sponsor-card">
+                    <img src="patrocinador1.png" alt="Logo Patrocinador 1" onerror="this.style.display='none'">
+                    <span>Patrocinador 1</span>
+                </div>
+                <div class="sponsor-card">
+                    <img src="patrocinador2.png" alt="Logo Patrocinador 2" onerror="this.style.display='none'">
+                    <span>Patrocinador 2</span>
+                </div>
+                <div class="sponsor-card">
+                    <img src="patrocinador3.png" alt="Logo Patrocinador 3" onerror="this.style.display='none'">
+                    <span>Patrocinador 3</span>
+                </div>
+                <div class="sponsor-card">
+                    <img src="patrocinador4.png" alt="Logo Patrocinador 4" onerror="this.style.display='none'">
+                    <span>Apoiador Institucional</span>
+                </div>
+            </div>
+        </section>
+
         <!-- Avaliação com EmailJS -->
         <section id="satisfacao" class="section-card highlight-box">
             <div class="title-wrapper">
@@ -318,12 +392,29 @@
             <div id="feedbackResponse" class="feedback-msg"></div>
         </section>
 
-        <!-- Contato com EmailJS -->
+        <!-- Contato com EmailJS + Redes Sociais (WhatsApp e Instagram) -->
         <section id="contato" class="section-card">
             <div class="title-wrapper">
                 <h2><i class="fa-solid fa-envelope"></i> Fale Conosco</h2>
                 <div class="underline"></div>
             </div>
+            <p>Entre em contato direto pelas nossas redes ou envie uma mensagem pelo formulário:</p>
+
+            <!-- Canais Diretos: WhatsApp e Instagram -->
+            <div class="social-contact-bar">
+                <!-- TROCAR AQUI: Coloque o número com DDD (ex: 5515999999999) -->
+                <a href="https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20EcoJim." target="_blank" rel="noopener noreferrer" class="social-pill whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>(15) 99999-9999</span>
+                </a>
+
+                <!-- TROCAR AQUI: Coloque o link e o @ do Instagram do projeto -->
+                <a href="https://instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>@ecojim.sorocaba</span>
+                </a>
+            </div>
+
             <form class="contact-form" id="contactForm">
                 <input type="text" placeholder="Seu nome" required id="nome" name="nome">
                 <input type="email" placeholder="Seu e-mail" required id="email" name="email">
@@ -336,41 +427,23 @@
         </section>
 
     </main>
-<!-- Seção de Localização / Ponto de Coleta -->
-        <section id="localizacao" class="section-card">
-            <div class="title-wrapper">
-                 <h2><i class="fa-solid fa-location-dot"></i> Localização da Escola</h2>
-                <div class="underline"></div>
-            </div>
-            <p>Traga seu lixo eletrônico até o nosso ponto de coleta oficial na escola:</p>
-            
-            <div class="location-info">
-                <p><strong><i class="fa-solid fa-school"></i> E.E. Prof. Joaquim Izidoro Marins</strong></p>
-                <p>Vila Helena / Sorocaba - SP</p>
-            </div>
-
-            <!-- Mapa Incorporado do Google Maps -->
-            <div class="map-container">
-                <iframe 
-                    src="https://maps.google.com/maps?q=Escola%20Estadual%20Joaquim%20Izidoro%20Marins%20Sorocaba&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                    width="100%" 
-                    height="350" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-        </section>
         
     <!-- Rodapé -->
     <footer>
+        <div class="footer-socials">
+            <!-- TROCAR AQUI: Mesmos links de Instagram e WhatsApp -->
+            <a href="https://www.instagram.com/j_ecojim/" target="_blank" rel="noopener noreferrer" title="Instagram EcoJim">
+                <i class="fa-brands fa-instagram"></i> @ecojim.sorocaba
+            </a>
+            <span class="footer-divider">•</span>
+            <a href="https://wa.me/5515999999999" target="_blank" rel="noopener noreferrer" title="WhatsApp EcoJim">
+                <i class="fa-brands fa-whatsapp"></i> (15) 99999-9999
+            </a>
+        </div>
         <p>&copy; 2026 EcoJim Reciclagem Eletrônica - Escola Joaquim Izidoro Marins - Sorocaba/SP.</p>
         <p class="credits">Feito por Samuel Ykaro, Marisol Lopes e Joao Quintino</p>
     </footer>
 
     <script src="script.js"></script>
-
-
 </body>
 </html>

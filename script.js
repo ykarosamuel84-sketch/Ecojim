@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 3. GRÁFICOS INTERATIVOS
+   // 3. GRÁFICOS INTERATIVOS
     let escolaChartInstance = null;
     let ewasteChartInstance = null;
 
@@ -58,7 +58,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const isLight = document.body.classList.contains("theme-light");
         const textColor = isLight ? "#2d6a4f" : "#aaaaaa";
         const gridColor = isLight ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.08)";
-        const barColor = isLight ? "#1b4332" : "#52b788";
+        
+        // Cores personalizadas para as barras dos anos
+        const barColors = isLight 
+            ? ['#1b4332', '#2d6a4f', '#40916c'] 
+            : ['#40916c', '#52b788', '#74c69d'];
 
         const escolaCtx = document.getElementById("escolaChart");
         if (escolaCtx) {
@@ -66,23 +70,46 @@ document.addEventListener("DOMContentLoaded", function () {
             escolaChartInstance = new Chart(escolaCtx, {
                 type: "bar",
                 data: {
-                    labels: ["Jan/Fev", "Mar/Abr", "Mai/Jun", "Jul/Ago", "Set/Out"],
+                    labels: ["2024", "2025", "2026"],
                     datasets: [{
-                        label: "Quilos de E-Lixo Arrecadados (kg)",
-                        data: [45, 90, 120, 85, 110],
-                        backgroundColor: barColor,
-                        borderRadius: 5
+                        label: "Lixo Eletrônico Arrecadado (kg)",
+                        data: [200, 300, 400],
+                        backgroundColor: barColors,
+                        borderColor: isLight ? "#ffffff" : "#1e1e1e",
+                        borderWidth: 1,
+                        borderRadius: 8
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { labels: { color: textColor } }
+                        legend: { 
+                            labels: { color: textColor, font: { weight: '600' } } 
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.parsed.y} kg arrecadados`;
+                                }
+                            }
+                        }
                     },
                     scales: {
-                        x: { ticks: { color: textColor }, grid: { color: gridColor } },
-                        y: { ticks: { color: textColor }, grid: { color: gridColor } }
+                        x: { 
+                            ticks: { color: textColor }, 
+                            grid: { display: false } 
+                        },
+                        y: { 
+                            beginAtZero: true,
+                            ticks: { 
+                                color: textColor,
+                                callback: function(value) {
+                                    return value + ' kg';
+                                }
+                            }, 
+                            grid: { color: gridColor } 
+                        }
                     }
                 }
             });
@@ -115,13 +142,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     }
-
-    function updateChartTheme() {
-        renderCharts();
-    }
-
-    renderCharts();
-
     // 4. SELEÇÃO DE ESTRELAS E ENVIO DA AVALIAÇÃO (TEMPLATE 1)
     const stars = document.querySelectorAll(".star-rating i");
     const notaInput = document.getElementById("notaInput");
