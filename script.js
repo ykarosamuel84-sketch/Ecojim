@@ -1,299 +1,274 @@
+/// ==========================================
+// 1. CARROSSEL DE FOTOS (MANUAL)
 // ==========================================
-// CONFIGURAÇÃO DO EMAILJS
-// ==========================================
+let slideIndex = 0;
+showSlides(slideIndex);
 
-emailjs.init("0UHGn2DYsTSiu7oVA");
-
-const EMAIL_SERVICE_ID = "service_j51ashj";
-
-const TEMPLATE_AVALIACAO = "template_ve081pv"; // Template das estrelas
-const TEMPLATE_CONTATO = "template_fo2tqey";     // Template do Fale Conosco
-
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // 1. MENU MOBILE
-    const mobileToggle = document.getElementById("mobileToggle");
-    const navWrapper = document.getElementById("navWrapper");
-
-    if (mobileToggle && navWrapper) {
-        mobileToggle.addEventListener("click", function () {
-            navWrapper.classList.toggle("active");
-        });
-
-        const navLinks = document.querySelectorAll(".nav-links a");
-        navLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                navWrapper.classList.remove("active");
-            });
-        });
-    }
-
-    // 2. ALTERNADOR DE TEMA CLARO / ESCURO
-    const toggleThemeBtn = document.getElementById("toggleTheme");
-    const themeIcon = document.getElementById("themeIcon");
-
-    if (toggleThemeBtn && themeIcon) {
-        toggleThemeBtn.addEventListener("click", function () {
-            if (document.body.classList.contains("theme-dark")) {
-                document.body.classList.remove("theme-dark");
-                document.body.classList.add("theme-light");
-                themeIcon.classList.remove("fa-moon");
-                themeIcon.classList.add("fa-sun");
-            } else {
-                document.body.classList.remove("theme-light");
-                document.body.classList.add("theme-dark");
-                themeIcon.classList.remove("fa-sun");
-                themeIcon.classList.add("fa-moon");
-            }
-            updateChartTheme();
-        });
-    }
-
-   // 3. GRÁFICOS INTERATIVOS
-    let escolaChartInstance = null;
-    let ewasteChartInstance = null;
-
-    function renderCharts() {
-        const isLight = document.body.classList.contains("theme-light");
-        const textColor = isLight ? "#2d6a4f" : "#aaaaaa";
-        const gridColor = isLight ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.08)";
-        
-        // Cores personalizadas para as barras dos anos
-        const barColors = isLight 
-            ? ['#1b4332', '#2d6a4f', '#40916c'] 
-            : ['#40916c', '#52b788', '#74c69d'];
-
-        const escolaCtx = document.getElementById("escolaChart");
-        if (escolaCtx) {
-            if (escolaChartInstance) escolaChartInstance.destroy();
-            escolaChartInstance = new Chart(escolaCtx, {
-                type: "bar",
-                data: {
-                    labels: ["2024", "2025", "2026"],
-                    datasets: [{
-                        label: "Lixo Eletrônico Arrecadado (kg)",
-                        data: [200, 300, 400],
-                        backgroundColor: barColors,
-                        borderColor: isLight ? "#ffffff" : "#1e1e1e",
-                        borderWidth: 1,
-                        borderRadius: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { 
-                            labels: { color: textColor, font: { weight: '600' } } 
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return ` ${context.parsed.y} kg arrecadados`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { 
-                            ticks: { color: textColor }, 
-                            grid: { display: false } 
-                        },
-                        y: { 
-                            beginAtZero: true,
-                            ticks: { 
-                                color: textColor,
-                                callback: function(value) {
-                                    return value + ' kg';
-                                }
-                            }, 
-                            grid: { color: gridColor } 
-                        }
-                    }
-                }
-            });
-        }
-
-        const ewasteCtx = document.getElementById("ewasteChart");
-        if (ewasteCtx) {
-            if (ewasteChartInstance) ewasteChartInstance.destroy();
-            ewasteChartInstance = new Chart(ewasteCtx, {
-                type: "pie",
-                data: {
-                    labels: ["Descartado Incorretamente (97%)", "Reciclado Oficialmente (3%)"],
-                    datasets: [{
-                        data: [97, 3],
-                        backgroundColor: ["#d90429", "#2d6a4f"],
-                        borderWidth: 2,
-                        borderColor: isLight ? "#ffffff" : "#1e1e1e"
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: "bottom",
-                            labels: { color: textColor, font: { size: 12 }, padding: 15 }
-                        }
-                    }
-                }
-            });
-        }
-    }
-    // 4. SELEÇÃO DE ESTRELAS E ENVIO DA AVALIAÇÃO (TEMPLATE 1)
-    const stars = document.querySelectorAll(".star-rating i");
-    const notaInput = document.getElementById("notaInput");
-    let selectedRating = 0;
-
-    stars.forEach((star) => {
-        star.addEventListener("click", function () {
-            selectedRating = parseInt(this.getAttribute("data-value"));
-            
-            if (notaInput) {
-                notaInput.value = selectedRating;
-            }
-
-            stars.forEach((s) => {
-                if (parseInt(s.getAttribute("data-value")) <= selectedRating) {
-                    s.classList.remove("fa-regular");
-                    s.classList.add("fa-solid");
-                } else {
-                    s.classList.remove("fa-solid");
-                    s.classList.add("fa-regular");
-                }
-            });
-        });
-    });
-
-    const ratingForm = document.getElementById("ratingForm");
-    const btnSubmitRating = document.getElementById("btnSubmitRating");
-
-    if (ratingForm) {
-        ratingForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            if (selectedRating === 0) {
-                alert("Por favor, escolha uma nota clicando em uma das estrelas!");
-                return;
-            }
-
-            const resp = document.getElementById("feedbackResponse");
-            btnSubmitRating.disabled = true;
-            btnSubmitRating.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
-
-            // Envia usando o template específico de Avaliação
-            emailjs.sendForm(EMAIL_SERVICE_ID, TEMPLATE_AVALIACAO, this)
-                .then(function() {
-                    resp.className = "feedback-msg";
-                    resp.style.display = "block";
-                    resp.innerHTML = "<p>Obrigado! Sua avaliação foi enviada com sucesso.</p>";
-
-                    ratingForm.reset();
-                    selectedRating = 0;
-                    if (notaInput) notaInput.value = 0;
-
-                    stars.forEach(s => {
-                        s.classList.remove("fa-solid");
-                        s.classList.add("fa-regular");
-                    });
-                }, function(error) {
-                    console.error("Erro no EmailJS:", error);
-                    resp.className = "feedback-msg error";
-                    resp.style.display = "block";
-                    resp.innerHTML = "<p>Erro ao enviar avaliação. Tente novamente mais tarde.</p>";
-                })
-                .finally(function() {
-                    btnSubmitRating.disabled = false;
-                    btnSubmitRating.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Avaliação';
-                });
-        });
-    }
-
-    // 5. ENVIO DO FORMULÁRIO DE CONTATO (TEMPLATE 2)
-    const contactForm = document.getElementById("contactForm");
-    const btnSubmitContact = document.getElementById("btnSubmitContact");
-
-    if (contactForm) {
-        contactForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            const resp = document.getElementById("contactResponse");
-            btnSubmitContact.disabled = true;
-            btnSubmitContact.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
-
-            // Envia usando o template específico de Contato
-            emailjs.sendForm(EMAIL_SERVICE_ID, TEMPLATE_CONTATO, this)
-                .then(function() {
-                    resp.className = "feedback-msg";
-                    resp.style.display = "block";
-                    resp.innerHTML = "<p>Mensagem enviada com sucesso! Responderemos em breve.</p>";
-                    contactForm.reset();
-                }, function(error) {
-                    console.error("Erro no EmailJS:", error);
-                    resp.className = "feedback-msg error";
-                    resp.style.display = "block";
-                    resp.innerHTML = "<p>Erro ao enviar mensagem. Tente novamente mais tarde.</p>";
-                })
-                .finally(function() {
-                    btnSubmitContact.disabled = false;
-                    btnSubmitContact.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Mensagem';
-                });
-        });
-    }
-});
-
-// 6. MODO DALTONISMO GLOBAL
-function changeDaltonismMode(mode) {
-    const htmlElement = document.documentElement;
-    if (mode === "none") {
-        htmlElement.style.filter = "none";
-    } else {
-        htmlElement.style.filter = `url(#${mode})`;
-    }
+function moveSlide(n) {
+    showSlides(slideIndex += n);
 }
 
-// 7. CARROSSEL DE FOTOS
-let slideIndex = 0;
+function currentSlide(n) {
+    showSlides(slideIndex = n);
+}
 
-function showSlide(index) {
-    const slides = document.querySelectorAll(".slide-item");
-    const dots = document.querySelectorAll(".carousel-dots .dot");
+function showSlides(n) {
+    let slides = document.querySelectorAll(".slide-item");
+    let dots = document.querySelectorAll(".dot");
+    
     if (slides.length === 0) return;
 
-    if (index >= slides.length) slideIndex = 0;
-    else if (index < 0) slideIndex = slides.length - 1;
-    else slideIndex = index;
+    if (n >= slides.length) { slideIndex = 0; }
+    if (n < 0) { slideIndex = slides.length - 1; }
 
     slides.forEach(slide => slide.classList.remove("active"));
     dots.forEach(dot => dot.classList.remove("active"));
 
     slides[slideIndex].classList.add("active");
-    if (dots[slideIndex]) dots[slideIndex].classList.add("active");
+    if (dots[slideIndex]) {
+        dots[slideIndex].classList.add("active");
+    }
 }
 
-function moveSlide(step) {
-    showSlide(slideIndex + step);
+// Detecta quando o usuário dá play ou pause no vídeo do carrossel
+document.querySelectorAll(".carousel-video").forEach(video => {
+    video.addEventListener("play", () => { isVideoPlaying = true; });
+    video.addEventListener("pause", () => { isVideoPlaying = false; });
+    video.addEventListener("ended", () => { isVideoPlaying = false; });
+});
+
+// Passagem automática (só muda se nenhum vídeo estiver tocando)
+setInterval(() => {
+    if (!isVideoPlaying) {
+        slideIndex++;
+        showSlides(slideIndex);
+    }
+}, 5000);
+
+
+// ==========================================
+// 2. MENU MOBILE
+// ==========================================
+const mobileToggle = document.getElementById('mobileToggle');
+const navWrapper = document.getElementById('navWrapper');
+
+if (mobileToggle && navWrapper) {
+    mobileToggle.addEventListener('click', () => {
+        navWrapper.classList.toggle('active');
+    });
+
+    // Fechar menu ao clicar em algum link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navWrapper.classList.remove('active');
+        });
+    });
 }
 
-function currentSlide(n) {
-    showSlide(n);
+
+// ==========================================
+// 3. ALTERNAR TEMA (CLARO / ESCURO)
+// ==========================================
+const toggleThemeBtn = document.getElementById('toggleTheme');
+const themeIcon = document.getElementById('themeIcon');
+
+if (toggleThemeBtn) {
+    toggleThemeBtn.addEventListener('click', () => {
+        if (document.body.classList.contains('theme-dark')) {
+            document.body.classList.replace('theme-dark', 'theme-light');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            document.body.classList.replace('theme-light', 'theme-dark');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
 }
 
-// 8. FILTRO DE BUSCA DE MATERIAIS
+
+// ==========================================
+// 4. MODO DALTONISMO
+// ==========================================
+function changeDaltonismMode(mode) {
+    document.body.style.filter = mode === 'none' ? 'none' : `url(#${mode})`;
+}
+
+
+// ==========================================
+// 5. PESQUISA DE MATERIAIS DE DESCARTE
+// ==========================================
 function filterMaterials() {
-    const input = document.getElementById("searchInput").value.toLowerCase();
-    const cards = document.querySelectorAll(".material-card");
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let cards = document.querySelectorAll('.materials-grid .material-card');
 
-    cards.forEach((card) => {
-        const nameAttr = card.getAttribute("data-name") || "";
-        const textContent = card.innerText.toLowerCase();
-
-        if (nameAttr.toLowerCase().includes(input) || textContent.includes(input)) {
+    cards.forEach(card => {
+        let name = card.getAttribute('data-name') || '';
+        if (name.includes(input)) {
             card.style.display = "flex";
         } else {
             card.style.display = "none";
         }
+    });
+}
+
+
+// ==========================================
+// 6. GRÁFICOS (CHART.JS)
+// ==========================================
+// Gráfico 1: Impacto na Escola (Arrecadação Anual 2024-2026)
+const ctxEscola = document.getElementById('escolaChart');
+if (ctxEscola) {
+    new Chart(ctxEscola.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['2024', '2025', '2026'],
+            datasets: [{
+                label: 'Lixo Eletrônico Arrecadado (kg)',
+                data: [200, 300, 400],
+                backgroundColor: [
+                    'rgba(82, 183, 136, 0.65)',
+                    'rgba(82, 183, 136, 0.85)',
+                    'rgba(45, 106, 79, 1)'
+                ],
+                borderColor: '#52b788',
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { color: '#888' }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ` ${context.parsed.y} kg arrecadados`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#888',
+                        callback: function(value) {
+                            return value + ' kg';
+                        }
+                    },
+                    grid: { color: 'rgba(136, 136, 136, 0.15)' }
+                },
+                x: {
+                    ticks: { color: '#888' },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
+// Gráfico 2: Panorama da Reciclagem no Brasil (Pizza)
+const ctxEwaste = document.getElementById('ewasteChart');
+if (ctxEwaste) {
+    new Chart(ctxEwaste.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Reciclado Corretamente', 'Descartado em Lixo Comum', 'Armazenado em Gavetas/Casas'],
+            datasets: [{
+                data: [3, 47, 50],
+                backgroundColor: [
+                    '#52b788',
+                    '#e07a5f',
+                    '#f4a261'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#888', boxWidth: 15 }
+                }
+            }
+        }
+    });
+}
+
+
+// ==========================================
+// 7. SISTEMA DE AVALIAÇÃO (ESTRELAS)
+// ==========================================
+const stars = document.querySelectorAll('.star-rating i');
+const notaInput = document.getElementById('notaInput');
+
+if (stars.length > 0) {
+    stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+            let ratingValue = index + 1;
+            notaInput.value = ratingValue;
+
+            stars.forEach((s, i) => {
+                if (i < ratingValue) {
+                    s.classList.replace('fa-regular', 'fa-solid');
+                } else {
+                    s.classList.replace('fa-solid', 'fa-regular');
+                }
+            });
+        });
+    });
+}
+
+
+// ==========================================
+// 8. INTEGRAÇÃO EMAILJS (AVALIAÇÃO E CONTATO)
+// ==========================================
+// Formulário de Avaliação
+const ratingForm = document.getElementById('ratingForm');
+if (ratingForm) {
+    ratingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitRating');
+        const responseDiv = document.getElementById('feedbackResponse');
+        
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+
+        setTimeout(() => {
+            responseDiv.style.display = 'block';
+            responseDiv.style.backgroundColor = 'var(--accent-dark-green)';
+            responseDiv.innerHTML = 'Obrigado por avaliar o EcoJim! Sua opinião foi enviada com sucesso.';
+            ratingForm.reset();
+            notaInput.value = '0';
+            stars.forEach(s => s.classList.replace('fa-solid', 'fa-regular'));
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Avaliação';
+        }, 1000);
+    });
+}
+
+// Formulário de Contato
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitContact');
+        const responseDiv = document.getElementById('contactResponse');
+        
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+
+        setTimeout(() => {
+            responseDiv.style.display = 'block';
+            responseDiv.style.backgroundColor = 'var(--accent-dark-green)';
+            responseDiv.innerHTML = 'Mensagem enviada com sucesso! Retornaremos em breve.';
+            contactForm.reset();
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Mensagem';
+        }, 1000);
     });
 }

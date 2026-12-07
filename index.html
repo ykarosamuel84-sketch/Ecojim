@@ -28,7 +28,7 @@
                 <feColorMatrix type="matrix" values="0.56667 0.43333 0.00000 0 0  0.55833 0.44167 0.00000 0 0  0.00000 0.24167 0.75833 0 0  0 0 0 1 0"/>
             </filter>
             <filter id="deuteranopia">
-                <feColorMatrix type="matrix" values="0.625 0.375 0.000 0 0  0.700 0.300 0 0  0.000 0.300 0.700 0 0  0 0 0 1 0"/>
+                <feColorMatrix type="matrix" values="0.625 0.375 0.000 0 0  0.700 0.300 0.000 0 0  0.000 0.300 0.700 0 0  0 0 0 1 0"/>
             </filter>
             <filter id="tritanopia">
                 <feColorMatrix type="matrix" values="0.95 0.05 0.00 0 0  0.00 0.43 0.57 0 0  0.00 0.47 0.53 0 0  0 0 0 1 0"/>
@@ -117,8 +117,7 @@
 
                 <!-- Área do Mascote -->
                 <div class="mascot-box">
-                    <!-- TROCAR AQUI: Coloque o nome da imagem do seu mascote -->
-                    <img src="mascote.png" alt="Mascote do Projeto EcoJim" class="mascot-img">
+                    <img src="mascote.jpg" alt="Mascote do Projeto EcoJim" class="mascot-img">
                     <span class="mascot-badge">Mascote Oficial EcoJim</span>
                 </div>
             </div>
@@ -153,7 +152,7 @@
             <div class="chart-container">
                 <canvas id="escolaChart"></canvas>
             </div>
-            <p class="chart-caption">* Dados consolidados por ano conforme as pesagens e destinações das campanhas da escola.</p>
+            <p class="chart-caption">* Dados consolidados por ano (2024: 200kg | 2025: 300kg | 2026: 400kg) conforme as campanhas da escola.</p>
         </section>
 
         <!-- Galeria de Fotos -->
@@ -166,59 +165,85 @@
 
             <div class="carousel-container">
                 <div class="carousel-slide">
+                    <!-- Slide 1 -->
                     <div class="slide-item active">
                         <img src="foto1.jpeg" alt="Apresentação do Projeto EcoJim">
                         <div class="slide-caption">Apresentação sobre a Coleta de REEE e Linha Verde</div>
                     </div>
+                    <!-- Slide 2 -->
                     <div class="slide-item">
                         <img src="foto2.jpeg" alt="Equipe do Projeto na Escola">
                         <div class="slide-caption">Equipe unida e engajada no projeto escolar</div>
                     </div>
+                    <!-- Slide 3 -->
                     <div class="slide-item">
                         <img src="foto3.jpeg" alt="Encontro Eco-Team e E-Cap">
                         <div class="slide-caption">Participação no programa e parcerias sustentáveis</div>
                     </div>
+                    <!-- Slide 4 -->
                     <div class="slide-item">
                         <img src="foto4.jpeg" alt="Visita à Unesp Sorocaba">
                         <div class="slide-caption">Visita oficial da equipe ao Campus da Unesp Sorocaba</div>
                     </div>
+                    <!-- Slide 5 -->
                     <div class="slide-item">
                         <img src="foto5.jpeg" alt="Reunião na Biblioteca">
                         <div class="slide-caption">Reunião e planejamento do projeto na biblioteca</div>
                     </div>
+                    <!-- Slide 6 -->
+                    <div class="slide-item">
+                        <img src="foto6.jpeg" alt="Certificado de participação">
+                        <div class="slide-caption">Certificado de participação no projeto</div>
+                    </div>
+                    <!-- Slide 7 -->
+                    <div class="slide-item">
+                        <img src="foto7.jpeg" alt="Membros do projeto">
+                        <div class="slide-caption">Membros do projeto</div>
+                    </div>
+                    <!-- Slide 8 -->
+                    <div class="slide-item">
+                        <img src="foto8.jpeg" alt="Verificação de itens">
+                        <div class="slide-caption">Verificação de itens recebidos</div>
+                    </div>
+                    <!-- Slide 9 -->
+                    <div class="slide-item">
+                        <img src="foto9.jpeg" alt="Curso de eletrônica">
+                        <div class="slide-caption">Curso de eletrônica</div>
+                    </div>
                 </div>
 
+                <!-- Botões de Navegação -->
                 <button class="carousel-btn prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
                 <button class="carousel-btn next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
 
+                <!-- Bolinhas Indicadoras no Cantinho -->
                 <div class="carousel-dots">
                     <span class="dot active" onclick="currentSlide(0)"></span>
                     <span class="dot" onclick="currentSlide(1)"></span>
                     <span class="dot" onclick="currentSlide(2)"></span>
                     <span class="dot" onclick="currentSlide(3)"></span>
                     <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                    <span class="dot" onclick="currentSlide(7)"></span>
+                    <span class="dot" onclick="currentSlide(8)"></span>
                 </div>
             </div>
         </section>
 
-        <!-- Seção de Vídeo do Projeto (Limpa e Separada) -->
+        <!-- Seção de Vídeo do Projeto (Agora com espaço dedicado e confortável) -->
         <section id="video-projeto" class="section-card">
             <div class="title-wrapper">
                 <h2><i class="fa-solid fa-circle-play"></i> O Projeto em Ação</h2>
                 <div class="underline"></div>
             </div>
-            <p>Assista ao vídeo resumo mostrando como funciona nossa coleta e triagem na escola:</p>
+            <p>Assista ao vídeo do nosso projeto em ação:</p>
 
             <div class="video-wrapper">
-                <!-- TROCAR AQUI: Se for vídeo local (.mp4), use a tag <video> abaixo. Se for YouTube, use o <iframe> comentado -->
-                <video controls poster="foto1.jpeg" class="project-video">
-                    <source src="video-projeto.mp4" type="video/mp4">
+                <video controls poster="apresentacao.mp4" class="project-video">
+                    <source src="apresentacao.mp4" type="video/mp4">
                     Seu navegador não suporta a exibição de vídeos.
                 </video>
-
-                <!-- Caso prefira usar YouTube, apague a tag <video> acima e descomente o bloco abaixo:
-                <iframe src="https://www.youtube.com/embed/SEU_CODIGO_AQUI" title="Vídeo EcoJim" allowfullscreen></iframe>
-                -->
             </div>
         </section>
 
@@ -306,7 +331,7 @@
             </ul>
         </section>
 
-        <!-- Seção de Localização / Ponto de Coleta (Movida para dentro do main para alinhar largura) -->
+        <!-- Seção de Localização / Ponto de Coleta -->
         <section id="localizacao" class="section-card">
             <div class="title-wrapper">
                 <h2><i class="fa-solid fa-location-dot"></i> Localização da Escola</h2>
@@ -335,31 +360,46 @@
         <!-- Patrocinadores e Apoiadores -->
         <section id="patrocinadores" class="section-card">
             <div class="title-wrapper">
-                <h2><i class="fa-solid fa-handshake"></i> Patrocinadores e Apoiadores</h2>
+                <h2><i class="fa-solid fa-handshake"></i> Parceiros e Apoiadores</h2>
                 <div class="underline"></div>
             </div>
-            <p>Empresas e instituições que acreditam na educação ambiental e apoiam o EcoJim:</p>
+            <p>Conheça as instituições e empresas que apoiam o EcoJim e fortalecem a sustentabilidade e a inovação em Sorocaba:</p>
 
             <div class="sponsors-grid">
-                <!-- TROCAR AQUI: Substitua os src pelas logos reais e os textos pelos nomes -->
-                <div class="sponsor-card">
-                    <img src="patrocinador1.png" alt="Logo Patrocinador 1" onerror="this.style.display='none'">
-                    <span>Patrocinador 1</span>
-                </div>
-                <div class="sponsor-card">
-                    <img src="patrocinador2.png" alt="Logo Patrocinador 2" onerror="this.style.display='none'">
-                    <span>Patrocinador 2</span>
-                </div>
-                <div class="sponsor-card">
-                    <img src="patrocinador3.png" alt="Logo Patrocinador 3" onerror="this.style.display='none'">
-                    <span>Patrocinador 3</span>
-                </div>
-                <div class="sponsor-card">
-                    <img src="patrocinador4.png" alt="Logo Patrocinador 4" onerror="this.style.display='none'">
-                    <span>Apoiador Institucional</span>
-                </div>
+                
+                <!-- Parceiro 1: Cassola Ambiental -->
+                <a href="https://cassolaambiental.com/" target="_blank" rel="noopener noreferrer" class="sponsor-card">
+                    <div class="sponsor-header">
+                        <!-- TROCAR AQUI: Coloque o arquivo da logo da Cassola Ambiental -->
+                        <img src="cassola-logo.png" alt="Logo Cassola Ambiental" onerror="this.style.display='none'">
+                        <h3>Cassola Ambiental</h3>
+                    </div>
+                    <p class="sponsor-desc">
+                        Especializada em gerenciamento de resíduos, reciclagem e soluções ambientais sustentáveis, garantindo a destinação correta de materiais.
+                    </p>
+                    <span class="sponsor-link">
+                        <i class="fa-solid fa-globe"></i> Acessar Site Oficial
+                    </span>
+                </a>
+
+                <!-- Parceiro 2: CIEBP Sorocaba -->
+                <a href="https://www.instagram.com/ciebp_sorocaba?fqnt=cXM3YXI0bGIxem0w&utm_source=qr" target="_blank" rel="noopener noreferrer" class="sponsor-card">
+                    <div class="sponsor-header">
+                        <!-- TROCAR AQUI: Coloque o arquivo da logo do CIEBP Sorocaba -->
+                        <img src="ciebp-logo.png" alt="Logo CIEBP Sorocaba" onerror="this.style.display='none'">
+                        <h3>CIEBP Sorocaba</h3>
+                    </div>
+                    <p class="sponsor-desc">
+                        Centro de Inovação da Educação Básica Paulista, incentivando projetos tecnológicos, criativos e de impacto socioambiental nas escolas.
+                    </p>
+                    <span class="sponsor-link instagram-btn">
+                        <i class="fa-brands fa-instagram"></i> Seguir no Instagram
+                    </span>
+                </a>
+
             </div>
         </section>
+
 
         <!-- Avaliação com EmailJS -->
         <section id="satisfacao" class="section-card highlight-box">
@@ -400,16 +440,13 @@
             </div>
             <p>Entre em contato direto pelas nossas redes ou envie uma mensagem pelo formulário:</p>
 
-            <!-- Canais Diretos: WhatsApp e Instagram -->
             <div class="social-contact-bar">
-                <!-- TROCAR AQUI: Coloque o número com DDD (ex: 5515999999999) -->
                 <a href="https://wa.me/5515999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20EcoJim." target="_blank" rel="noopener noreferrer" class="social-pill whatsapp">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>(15) 99999-9999</span>
                 </a>
 
-                <!-- TROCAR AQUI: Coloque o link e o @ do Instagram do projeto -->
-                <a href="https://instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
+                <a href="https://www.instagram.com/j_ecojim/" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
                     <i class="fa-brands fa-instagram"></i>
                     <span>@ecojim.sorocaba</span>
                 </a>
@@ -431,7 +468,6 @@
     <!-- Rodapé -->
     <footer>
         <div class="footer-socials">
-            <!-- TROCAR AQUI: Mesmos links de Instagram e WhatsApp -->
             <a href="https://www.instagram.com/j_ecojim/" target="_blank" rel="noopener noreferrer" title="Instagram EcoJim">
                 <i class="fa-brands fa-instagram"></i> @ecojim.sorocaba
             </a>
